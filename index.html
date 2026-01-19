@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyLook - Reading Assistant for Seniors</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #2f2a41;
+            background: linear-gradient(135deg, #4a90d9 0%, #67b26f 45%, #ffd89b 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 90px 20px;
+            color: white;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(14px);
+            border-radius: 28px;
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 6px 30px rgba(0, 0, 0, 0.35);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 34px;
+            opacity: 0.92;
+            animation: fadeInUp 1s ease-out 0.15s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            margin-top: 44px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .btn {
+            padding: 16px 34px;
+            border: none;
+            border-radius: 999px;
+            font-size: 1.08rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #4a90d9;
+            box-shadow: 0 15px 40px rgba(17, 10, 63, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 46px rgba(17, 10, 63, 0.28);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: white;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 22px;
+            margin: 70px 0;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.16);
+            padding: 30px;
+            border-radius: 22px;
+            text-align: center;
+            color: white;
+            backdrop-filter: blur(16px);
+        }
+
+        .stat-number {
+            font-size: 2.6rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+            margin: 90px 0;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 42px 32px;
+            border-radius: 22px;
+            text-align: center;
+            box-shadow: 0 18px 36px rgba(65, 48, 122, 0.16);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 24px 50px rgba(65, 48, 122, 0.22);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 22px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            color: #4a90d9;
+            font-size: 1.6rem;
+            margin-bottom: 16px;
+        }
+
+        .feature-card p {
+            color: #5b5872;
+            line-height: 1.8;
+            font-size: 1.02rem;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 78px 24px;
+            background: rgba(31, 25, 76, 0.18);
+            border-radius: 26px;
+            margin: 80px 0;
+            backdrop-filter: blur(14px);
+        }
+
+        .cta-section h2 {
+            color: white;
+            font-size: 2.6rem;
+            margin-bottom: 18px;
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.28rem;
+            margin-bottom: 32px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: rgba(255, 255, 255, 0.85);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 65px;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.95);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-elements::before,
+        .floating-elements::after {
+            content: '';
+            position: absolute;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.15);
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .floating-elements::before {
+            width: 120px;
+            height: 120px;
+            top: 18%;
+            left: 12%;
+            transform: rotate(12deg);
+        }
+
+        .floating-elements::after {
+            width: 90px;
+            height: 90px;
+            top: 65%;
+            right: 10%;
+            animation-delay: 2s;
+            transform: rotate(-18deg);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-18px) rotate(6deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.7rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements"></div>
+
+    <div class="container">
+        <div class="hero">
+            <h1>EasyLook</h1>
+            <p>Reading assistant designed for seniors - Large fonts, comfortable reading, medication reminders</p>
+            <div class="hero-buttons">
+                <a href="apple-review-support.html" class="btn btn-primary">App Support</a>
+                <a href="privacy-policy.html" class="btn btn-secondary">Privacy Policy</a>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <span class="stat-number">200%</span>
+                <span class="stat-label">Font Magnification</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">0</span>
+                <span class="stat-label">Ads or Distractions</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">24/7</span>
+                <span class="stat-label">Medication Reminders</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">Simple</span>
+                <span class="stat-label">One-Tap Operation</span>
+            </div>
+        </div>
+
+        <div class="features" id="features">
+            <div class="feature-card">
+                <span class="feature-icon">🔍</span>
+                <h3>Extra Large Fonts</h3>
+                <p>Adjustable font scaling makes every word crystal clear. Designed for seniors with low vision, reading becomes effortless.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">📖</span>
+                <h3>Comfortable Reading</h3>
+                <p>Clean, distraction-free interface with adjustable background and font colors. Protects eyes during extended reading sessions.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">💊</span>
+                <h3>Medication Reminders</h3>
+                <p>Set daily medication times and receive timely alerts. Supports multiple reminders so you never miss a dose.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">👆</span>
+                <h3>Simple to Use</h3>
+                <p>Large buttons, clear icons, and intuitive controls. Designed for seniors unfamiliar with smartphones - easy to learn instantly.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">🌙</span>
+                <h3>Eye Care Mode</h3>
+                <p>Dark mode and warm color temperature options reduce blue light exposure for comfortable nighttime reading.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">❤️</span>
+                <h3>Care for Seniors</h3>
+                <p>Thoughtfully designed for elderly family members, helping them enjoy the convenience of technology and a better life.</p>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2>Make Reading Effortless</h2>
+            <p>EasyLook - The perfect gift for your parents, making their digital life more enjoyable.</p>
+            <a href="apple-review-support.html" class="btn btn-primary">Learn More</a>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2025 EasyLook. All rights reserved.</p>
+            <p>Developed by <strong>JiaBao Dai</strong></p>
+            <p>Contact: <a href="mailto:298030287@qq.com">298030287@qq.com</a></p>
+        </div>
+    </div>
+</body>
+</html>

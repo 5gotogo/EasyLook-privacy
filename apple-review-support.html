@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyLook - Reading Assistant for Seniors | App Support</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.65;
+            color: #2f2a41;
+            background-color: #f4f5fb;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 26px 20px 40px;
+        }
+
+        .header {
+            text-align: center;
+            background: linear-gradient(135deg, #4a90d9 0%, #67b26f 45%, #ffd89b 100%);
+            color: white;
+            padding: 52px 24px;
+            border-radius: 22px;
+            margin-bottom: 36px;
+        }
+
+        .header h1 {
+            font-size: 2.9rem;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            font-size: 1.28rem;
+            opacity: 0.93;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 14px 28px rgba(67, 71, 133, 0.12);
+        }
+
+        .card h2 {
+            color: #4a90d9;
+            font-size: 1.9rem;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            color: #2f2a41;
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+            margin-top: 26px;
+        }
+
+        .feature-list,
+        .support-list {
+            list-style: none;
+        }
+
+        .feature-list li,
+        .support-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #ececf7;
+            font-size: 1.02rem;
+        }
+
+        .feature-list li:last-child,
+        .support-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list li::before {
+            content: "\2713";
+            color: #4a90d9;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+
+        .app-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+            margin: 24px 0;
+        }
+
+        .app-info-item {
+            background: #f4f5fb;
+            padding: 18px;
+            border-radius: 14px;
+            font-size: 1.02rem;
+        }
+
+        .app-info-item strong {
+            display: block;
+            color: #4a90d9;
+            margin-bottom: 6px;
+            font-size: 0.96rem;
+            letter-spacing: 0.4px;
+        }
+
+        .highlight {
+            background: #fff6d6;
+            border: 1px solid #ffe1a8;
+            padding: 20px;
+            border-radius: 14px;
+            margin: 24px 0;
+            font-size: 1.02rem;
+        }
+
+        .highlight h3 {
+            color: #a86b00;
+            margin-bottom: 10px;
+        }
+
+        .privacy-section {
+            background: #e6f7f2;
+            border: 1px solid #b7e7d6;
+            padding: 24px;
+            border-radius: 16px;
+            margin: 26px 0;
+        }
+
+        .privacy-section h3 {
+            color: #1f8a63;
+            margin-bottom: 12px;
+        }
+
+        .contact-info {
+            background: #f4f5fb;
+            padding: 22px;
+            border-radius: 16px;
+            margin-top: 22px;
+        }
+
+        .contact-info h3 {
+            color: #4a90d9;
+            margin-bottom: 12px;
+        }
+
+        a {
+            color: #4a90d9;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+
+            .card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>EasyLook</h1>
+            <p>Reading Assistant for Seniors – Large Fonts, Comfortable Reading, Medication Reminders</p>
+        </div>
+
+        <div class="card">
+            <h2>App Overview</h2>
+            <p>EasyLook is a reading assistant app designed specifically for seniors, helping elderly users with low vision easily read articles and text content. The app provides extra-large font display, a comfortable reading interface, and thoughtful medication reminder functionality. With a clean, intuitive interface and simple operation, seniors can easily use their smartphones.</p>
+
+            <div class="app-info">
+                <div class="app-info-item">
+                    <strong>App Category</strong>
+                    Utilities / Lifestyle
+                </div>
+                <div class="app-info-item">
+                    <strong>Target Users</strong>
+                    Seniors, users with low vision, users needing medication reminders
+                </div>
+                <div class="app-info-item">
+                    <strong>Platform</strong>
+                    iOS (iPhone & iPad)
+                </div>
+                <div class="app-info-item">
+                    <strong>Languages</strong>
+                    English
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Main Features</h2>
+            <ul class="feature-list">
+                <li>Extra-large font display with adjustable scaling up to 200%</li>
+                <li>Comfortable reading interface with adjustable background and font colors</li>
+                <li>Medication reminder function with support for multiple reminder times</li>
+                <li>Eye care mode to reduce blue light exposure</li>
+                <li>Dark mode support for comfortable nighttime reading</li>
+                <li>Clean, large button design optimized for seniors unfamiliar with phones</li>
+                <li>Fully offline operation, no internet connection required</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>How to Use</h2>
+            <h3>Step 1: Adjust Font Size</h3>
+            <p>After opening the app, use the slider or plus/minus buttons to adjust font size and find the most comfortable reading size.</p>
+
+            <h3>Step 2: Read Articles</h3>
+            <p>Enter or paste the text content you want to read. The app displays it in large, clear fonts for easy reading.</p>
+
+            <h3>Step 3: Set Medication Reminders</h3>
+            <p>Go to reminder settings and add your daily medication times. The app sends notifications at the set times to ensure you never miss a dose.</p>
+        </div>
+
+        <div class="privacy-section">
+            <h3>Privacy & Data Use</h3>
+            <p>EasyLook stores all data locally on your device. The app collects no personal information, requires no account creation, and contains no ads or analytics SDKs. Users can reset all data at any time from the in-app settings.</p>
+        </div>
+
+        <div class="highlight">
+            <h3>Review Notes</h3>
+            <p>EasyLook is a clean, ad-free utility app designed to assist seniors. The interface is thoughtfully designed for elderly users with large fonts, large buttons, and high-contrast colors. The app contains no user-generated content and no external links beyond the privacy policy and support email. The app fully complies with App Store Review Guidelines and supports complete offline use.</p>
+        </div>
+
+        <div class="card">
+            <h2>Technical Details</h2>
+            <ul class="feature-list">
+                <li>Native SwiftUI interface with smooth interactions</li>
+                <li>Local Core Data storage for user settings and reminders</li>
+                <li>Support for light/dark mode and Dynamic Type fonts</li>
+                <li>Local notifications for medication reminders (requires user authorization)</li>
+                <li>No in-app purchases, subscriptions, or advertising SDKs</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Support & Feedback</h2>
+            <p>If you encounter any issues or have feature suggestions, please contact us through the channels below. We value every piece of feedback and will respond promptly to keep EasyLook polished and enjoyable.</p>
+            <ul class="support-list">
+                <li>Email: 298030287@qq.com</li>
+                <li>We aim to reply within 24 hours on business days.</li>
+                <li>Please include device model, iOS version, and screenshots if relevant.</li>
+            </ul>
+
+            <div class="contact-info">
+                <h3>Developer Contact</h3>
+                <p><strong>Developer:</strong> JiaBao Dai</p>
+                <p><strong>Email:</strong> <a href="mailto:298030287@qq.com">298030287@qq.com</a></p>
+                <p><strong>Version:</strong> 1.0</p>
+                <p><strong>Last Updated:</strong> 2025</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
